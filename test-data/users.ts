@@ -1,11 +1,29 @@
-import { env } from '../config/env';
-
-export type User = {
-    readonly username: string;
-    readonly password: string;
+export const users = {
+    standard: { username: 'standard_user', password: 'secret_sauce' },
+    lockedOut: { username: 'locked_out_user', password: 'secret_sauce' },
 };
 
-export const users = {
-    standard: { username: 'standard_user', password: env.password },
-    lockedOut: { username: 'locked_out_user', password: env.password },
-} as const satisfies Record<string, User>;
+type LoginScenario = {
+    title: string;
+    username: string;
+    password: string;
+    expectedError?: string; // no error means login should succeed
+};
+
+export const loginScenarios: LoginScenario[] = [
+    {
+        title: 'standard user reaches the product list',
+        ...users.standard,
+    },
+    {
+        title: 'locked out user sees the locked-out error',
+        ...users.lockedOut,
+        expectedError: 'Epic sadface: Sorry, this user has been locked out.',
+    },
+    {
+        title: 'wrong password sees the invalid-credentials error',
+        ...users.standard,
+        password: 'wrong_password',
+        expectedError: 'Epic sadface: Username and password do not match any user in this service',
+    },
+];

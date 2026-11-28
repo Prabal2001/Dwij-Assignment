@@ -1,17 +1,25 @@
-import { BasePage } from './BasePage';
-import type { User } from '../test-data/users';
+import { Locator, Page } from '@playwright/test';
 
-export class LoginPage extends BasePage {
-    protected readonly path = '/';
+export class LoginPage {
+    readonly page: Page;
+    readonly usernameInput: Locator;
+    readonly passwordInput: Locator;
+    readonly loginButton: Locator;
+    readonly errorMessage: Locator;
 
-    readonly usernameInput = this.page.getByTestId('username');
-    readonly passwordInput = this.page.getByTestId('password');
-    readonly loginButton = this.page.getByTestId('login-button');
-    readonly errorMessage = this.page.getByTestId('error');
+    constructor(page: Page) {
+        this.page = page;
+        this.usernameInput = page.getByTestId('username');
+        this.passwordInput = page.getByTestId('password');
+        this.loginButton = page.getByTestId('login-button');
+        this.errorMessage = page.getByTestId('error');
+    }
 
-    protected readonly readyIndicator = this.loginButton;
+    async open() {
+        await this.page.goto('/');
+    }
 
-    async loginAs({ username, password }: User): Promise<void> {
+    async login(username: string, password: string) {
         await this.usernameInput.fill(username);
         await this.passwordInput.fill(password);
         await this.loginButton.click();
