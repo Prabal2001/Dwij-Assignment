@@ -27,3 +27,8 @@ export const loginScenarios: LoginScenario[] = [
         expectedError: 'Epic sadface: Username and password do not match any user in this service',
     },
 ];
+export const customer = {
+    firstName: 'Test',
+    lastName: 'User',
+    postalCode: '12345',
+};
