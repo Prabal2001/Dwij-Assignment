@@ -18,9 +18,9 @@ export class InventoryPage {
         this.cartLink = page.getByTestId('shopping-cart-link')
     }
 
-    async expectLoaded() {
-        await expect(this.page).toHaveURL(/inventory\.html/);
-        await expect(this.productList).toBeVisible();
+    async expectLoaded(timeout?: number) {
+        await expect(this.page).toHaveURL(/inventory\.html/, { timeout });
+        await expect(this.productList).toBeVisible({ timeout });
     }
 
     async sortByPriceLowToHigh() {
