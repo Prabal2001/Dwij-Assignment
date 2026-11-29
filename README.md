@@ -1,10 +1,12 @@
 # SauceDemo Playwright Tests
 
 Automated UI tests for https://www.saucedemo.com using Playwright Test and TypeScript.
+All Part 1 code lives in the `part1/` folder; run the commands below from inside it.
 
 ## Setup
 
 ```
+cd part1
 npm install
 npx playwright install
 ```
@@ -19,7 +21,7 @@ npm run report           # open the HTML report (includes screenshots of failure
 
 ## Configuration
 
-Base URL and browser come from environment variables, or from a `.env` file (see `.env.example`):
+Base URL and browser come from environment variables, or from a `.env` file in `part1/` (see `part1/.env.example`):
 
 | Variable   | Default                               |
 |------------|---------------------------------------|
@@ -28,10 +30,11 @@ Base URL and browser come from environment variables, or from a `.env` file (see
 
 ## Structure
 
-- `pages/`: one class per screen, holding its locators and actions
-- `fixtures/`: provides the page objects to tests
-- `test-data/`: users and login scenarios for the data-driven login test
-- `tests/`: the test scenarios
+- `part1/pages/`: one class per screen, holding its locators and actions
+- `part1/fixtures/`: provides the page objects to tests
+- `part1/test-data/`: users, login scenarios and checkout customer
+- `part1/tests/`: the test scenarios
+- `part1/utils/`: shared price parser
 
 ## Locator choice
 
