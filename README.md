@@ -104,11 +104,21 @@ The rows are in a different order in the two files. This doesn't affect the resu
 - **Test data (`test-data/`)** is kept apart from test logic. The login tests loop over `loginScenarios`, so adding a case means adding data, not code.
 - **`utils/`** holds logic used by more than one page (price parsing is used on both the inventory and checkout overview pages).
 
-## Locator and wait strategy
+## Part 1: Locator and wait strategy
 
-**Locators.** Locators use SauceDemo's `data-test` attributes through `getByTestId()` (`testIdAttribute: 'data-test'` is set in the config). These attributes exist for testing, so they don't change when styling, layout or wording changes, unlike CSS classes or XPath. Where one item has to be picked out of a list, the locator is scoped: `getByTestId('inventory-item').filter({ hasText: productName })`, then the button inside it by role (`getByRole('button', { name: 'Add to cart' })`). This finds the product by its visible name instead of its position.
+### Locator choice
 
-**Waits.** There are no fixed sleeps (`waitForTimeout`) anywhere.
+All locators are defined in the Page Objects in `part1/pages/`, so tests never contain selectors.
+
+- **First choice: `data-test` attributes via `getByTestId()`.** SauceDemo puts a `data-test` attribute on every element the tests use (for example `username`, `login-button`, `inventory-item-price`, `checkout`). `playwright.config.ts` sets `testIdAttribute: 'data-test'`, so `page.getByTestId('login-button')` finds `[data-test="login-button"]`. These attributes exist only for testing, so they don't change when styling, layout or wording changes.
+- **Inside a list: filter by visible text, then use role.** To act on one product, the card is found by its name and the button inside it by its role:
+  `getByTestId('inventory-item').filter({ hasText: 'Sauce Labs Backpack' }).getByRole('button', { name: 'Add to cart' })`.
+  This targets the product by name rather than by position, so it still works if the product order changes.
+- **Avoided: CSS classes, XPath and `nth()` indexes.** Classes such as `.btn_primary` are for styling and can change at any time. XPath and index-based locators break when the page structure or item order changes.
+
+### Wait strategy
+
+There are no fixed sleeps (`waitForTimeout`) anywhere.
 - Actions (`click`, `fill`, `selectOption`) use Playwright's auto-waiting: they wait until the element is attached, visible, stable and enabled.
 - Checks use web-first assertions (`toHaveURL`, `toBeVisible`, `toHaveText`), which retry until they pass or time out. For example, `expectLoaded()` waits for both the inventory URL and the product list before a test continues, and the cart badge is checked with `toHaveText('2')` before going to the cart.
 - `performance_glitch_user` is deliberately slow to log in. Instead of raising the timeout for every test, only that test's `expectLoaded(15_000)` gets a longer timeout. Other tests still fail fast if something is wrong.
