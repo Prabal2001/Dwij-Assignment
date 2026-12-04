@@ -8,6 +8,7 @@ export class InventoryPage {
     readonly productPrices: Locator;
     readonly cartBadge: Locator;
     readonly cartLink: Locator;
+    readonly inventoryitemName: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -16,6 +17,7 @@ export class InventoryPage {
         this.productPrices = page.getByTestId('inventory-item-price');
         this.cartBadge = page.getByTestId('shopping-cart-badge')
         this.cartLink = page.getByTestId('shopping-cart-link')
+        this.inventoryitemName = page.getByTestId('inventory-item-name')
     }
 
     async expectLoaded(timeout?: number) {
@@ -25,6 +27,10 @@ export class InventoryPage {
 
     async sortByPriceLowToHigh() {
         await this.sortDropdown.selectOption({ label: 'Price (low to high)' });
+    }
+
+    async sortByName(order: 'az' | 'za') {
+        await this.sortDropdown.selectOption(order);
     }
 
     async getProductPrices() {
